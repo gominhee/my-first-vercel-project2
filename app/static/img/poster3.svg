@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="700" viewBox="0 0 480 700">
+	<defs>
+		<linearGradient id="g3" x1="1" x2="0" y1="0" y2="1">
+			<stop offset="0%" stop-color="#34d399"/>
+			<stop offset="100%" stop-color="#10b981"/>
+		</linearGradient>
+	</defs>
+	<rect x="0" y="0" width="480" height="700" fill="#0b1220"/>
+	<rect x="24" y="24" width="432" height="652" rx="24" fill="url(#g3)"/>
+	<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Segoe UI, Arial" font-size="42" fill="#0b1220" font-weight="700">Poster</text>
+</svg>

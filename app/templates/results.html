@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}추천 결과 - 영화 추천{% endblock %}
+{% block content %}
+<section class="card">
+	<h2>추천 결과</h2>
+	<div class="filters">
+		<strong>장르</strong>: {{ selected_genres|join(', ') if selected_genres else '선택 없음' }}
+		| <strong>감정</strong>: {{ selected_emotions|join(', ') if selected_emotions else '선택 없음' }}
+		| <strong>키워드</strong>: {{ query_text if query_text else '없음' }}
+	</div>
+	<div class="grid">
+		{% for m in recommendations %}
+			<div class="movie">
+				<div class="movie-title">
+					<a class="movie-link" href="{{ m.info_url }}" target="_blank" rel="noopener noreferrer" title="영화 정보 열기">{{ m.title }}</a>
+				</div>
+				<div class="movie-genres">{{ m.genres|join(' / ') }}</div>
+				<div class="movie-overview">{{ m.overview }}</div>
+				<div class="movie-score">점수: {{ '%.2f'|format(m.score) }} (장르 {{ '%.2f'|format(m.genre_score) }}, 감정 {{ '%.2f'|format(m.emotion_score) }})</div>
+			</div>
+		{% else %}
+			<p>결과가 없습니다. 다른 조건으로 시도해 보세요.</p>
+		{% endfor %}
+	</div>
+	<p><a class="btn" href="/">다시 선택하기</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}추천 설정 - 영화 추천{% endblock %}
+{% block content %}
+<section class="card">
+	<h2>원하는 장르와 감정을 선택하세요</h2>
+	<form method="post" action="/recommend" class="form-grid">
+		<div>
+			<label class="label">장르</label>
+			<div class="chips">
+				{% for g in available_genres %}
+					<label class="chip">
+						<input type="checkbox" name="genres" value="{{ g }}" />
+						<span>{{ g }}</span>
+					</label>
+				{% endfor %}
+			</div>
+		</div>
+		<div>
+			<label class="label">감정/분위기</label>
+			<div class="chips">
+				{% for key, label in emotion_options.items() %}
+					<label class="chip">
+						<input type="checkbox" name="emotions" value="{{ key }}" />
+						<span>{{ label }}</span>
+					</label>
+				{% endfor %}
+			</div>
+		</div>
+		<div>
+			<label class="label">추가 키워드(선택)</label>
+			<input type="text" name="query" placeholder="예: 감동, 반전, 모험" class="input" />
+		</div>
+		<div class="actions">
+			<button type="submit" class="btn">추천 받기</button>
+		</div>
+	</form>
+</section>
+{% endblock %}

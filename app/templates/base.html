@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>{% block title %}영화 추천{% endblock %}</title>
+	<link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+	<header class="header">
+		<h1 class="site-title"><a href="/">MinHee's 장르/감정 기반 영화 추천</a></h1>
+	</header>
+	<main class="container">
+		{% block content %}{% endblock %}
+	</main>
+	<section class="poster-strip">
+		<div class="poster-row">
+			<img src="/static/img/poster1.jpg" alt="추천 포스터 1" class="poster" />
+			<img src="/static/img/poster2.jpg" alt="추천 포스터 2" class="poster" />
+			<img src="/static/img/poster3.jpg" alt="추천 포스터 3" class="poster" />
+			<img src="/static/img/poster4.jpg" alt="추천 포스터 4" class="poster" />
+			<img src="/static/img/poster5.jpg" alt="추천 포스터 5" class="poster" />
+		</div>
+	</section>
+	<footer class="footer">Made with Flask</footer>
+</body>
+</html>
